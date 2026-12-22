@@ -26,6 +26,16 @@
     font-weight: 400; font-style: normal; font-display: swap;
   }
 
+  /* Polskie znaki, których nie ma w Eurostile Extended (Ą Ć Ę Ń Ś Ź Ż) — z Arial Black.
+     Ł i Ó są w Eurostile, więc zostają. Rozmiar dopasowuje size-adjust (100% = bez zmiany). */
+  @font-face {
+    font-family: 'EK Polskie';
+    src: local('Arial Black'), local('Arial-Black');
+    font-weight: 400 700; font-style: normal;
+    unicode-range: U+0104-0107, U+0118-0119, U+0143-0144, U+015A-015B, U+0179-017C;
+    size-adjust: 105%;
+  }
+
   :root {
     --navy: #002e52;
     --navy-dark: #001a30;
@@ -51,7 +61,7 @@
     --danger: #b91c1c;
     --success: #166534;
 
-    --font-display: 'Eurostile Extended', 'Goldman', 'Arial Black', monospace;
+    --font-display: 'EK Polskie', 'Eurostile Extended', 'Goldman', 'Arial Black', monospace;
     --font-mono: 'Roboto Mono', 'Courier New', monospace;
   }
 
@@ -208,7 +218,13 @@
   .hero-stat:last-child { border-right: none; }
   .stat-val { font-family: var(--font-display); font-size: clamp(28px, 4vw, 44px); font-weight: 700; color: var(--pro); line-height: 1; }
   .stat-label { font-size: 11px; letter-spacing: 0.04em; color: var(--ink-muted); margin-top: 8px; line-height: 1.4; }
-  @media (max-width: 700px) { .hero-stats { grid-template-columns: 1fr 1fr; gap: 24px 0; } .hero-stat:nth-child(2) { border-right: none; } }
+  .stat-val small { font-size: 0.4em; letter-spacing: 0.06em; margin-left: 0.3em; text-transform: uppercase; opacity: 0.85; }
+  @media (max-width: 700px) {
+    .hero-stats { grid-template-columns: 1fr 1fr; gap: 28px 0; }
+    .hero-stat:nth-child(even) { border-right: none; padding-right: 0; }
+    .hero-stat:nth-child(odd) { padding-left: 0; }
+    .stat-val small { display: block; margin: 8px 0 0; font-size: 11px; }
+  }
 
   /* SECTION COMMONS */
   .section-header { margin-bottom: 48px; }
@@ -263,7 +279,6 @@
   .mstep-name { font-family: var(--font-display); font-weight: 700; font-size: 19px; color: var(--navy); text-transform: uppercase; margin-bottom: 12px; }
   .mstep-text { font-size: 13px; color: var(--ink); line-height: 1.7; font-weight: 300; margin-bottom: 8px; }
   .mstep-result { font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--success); margin-top: 10px; display: inline-block; }
-  @media (max-width: 600px) { .mstep { grid-template-columns: 56px 1fr; } }
 
   /* SCOPE (catalog) — fazy grid */
   .scope { padding: clamp(70px, 10vh, 120px) 0; background: var(--ash); border-top: 1px solid var(--rule-strong); border-bottom: 1px solid var(--rule-strong); }
@@ -374,6 +389,7 @@
   .portrait::after { content: ''; position: absolute; bottom: 0; right: 0; width: 55%; height: 45%; background: var(--navy-dark); clip-path: polygon(100% 0, 100% 100%, 0 100%); opacity: 0.7; z-index: 1; }
   .portrait-monogram { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-weight: 700; font-size: clamp(70px, 13vw, 160px); line-height: 1; letter-spacing: -0.04em; color: var(--white); z-index: 2; }
   .portrait-monogram .dot { color: var(--orange); }
+  .portrait-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; z-index: 2; display: block; }
   .portrait-meta { position: absolute; top: 18px; left: 18px; right: 18px; z-index: 3; display: flex; justify-content: space-between; font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.6); }
   .portrait-footnote { position: absolute; bottom: 18px; left: 18px; z-index: 3; font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.55); }
   .portrait-footnote::before { content: '/ '; color: var(--orange); }
@@ -427,6 +443,42 @@
   .footer-brand .wordmark-text { color: var(--white); }
   .footer-brand-text { color: rgba(255,255,255,0.6); max-width: 340px; line-height: 1.6; margin-top: 16px; font-size: 12px; }
   .footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 24px; flex-wrap: wrap; gap: 10px; font-size: 10px; color: rgba(255,255,255,0.5); letter-spacing: 0.08em; text-transform: uppercase; }
+
+  /* DROBNE POPRAWKI CAŁOŚCI */
+  ::selection { background: var(--orange); color: var(--navy); }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+  .hero-title, .section-title, .bio-lead { text-wrap: balance; }
+  .section-sub, .hero-tagline { text-wrap: pretty; }
+  section[id] { scroll-margin-top: 76px; }
+  /* komórki siatek nie mogą rozpychać się poza ekran przez długie słowa */
+  .mstep, .std-row, .faq-item, .inaction-item, .hero-grid, .kontakt-grid, .founder-grid { min-width: 0; }
+  .mstep > *, .std-row > *, .faq-item > *, .hero-grid > *, .kontakt-grid > *, .founder-grid > * { min-width: 0; }
+  .mstep-name, .std-name, .sol-name, .scope-name, .faq-q, .kontakt-value { overflow-wrap: break-word; }
+
+  /* MOBILE — równy prawy margines */
+  @media (max-width: 600px) {
+    .mstep { grid-template-columns: 44px minmax(0, 1fr); }
+    .mstep-num { font-size: 18px; }
+    .mstep-body { padding: 22px 18px; }
+    .mstep-name { font-size: clamp(11px, 3.6vw, 17px); }
+    .mstep-opener { font-size: 10px; letter-spacing: 0.06em; }
+    .mstep-result { letter-spacing: 0.03em; }
+    .problem-cell, .sol-cell { padding: 26px 20px; min-height: 0; }
+    .scope-cell { padding: 24px 20px; min-height: 0; }
+    .fit-col { padding: 28px 20px; }
+    .why-obj { padding: 26px 20px; }
+    .why-box { padding: 26px 20px; }
+    .tcard { padding: 26px 20px; }
+    .problem-bridge { padding-left: 16px; }
+    .std-row:hover { padding-left: 0; padding-right: 0; background: transparent; }
+    .btn { min-width: 0; width: 100%; gap: 16px; }
+    .hero-doc-header { margin-bottom: 30px; }
+    .hero-grid { margin-top: 36px; padding-top: 30px; }
+    .kontakt-value { font-size: 18px; }
+    .bio-stamp { transform: none; display: block; }
+  }
+
+  @media (max-width: 400px) { .hero-title { font-size: 7.6vw; } }
 
   /* Animations */
   @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
@@ -544,20 +596,20 @@
 
       <div class="hero-stats sr-stagger">
         <div class="hero-stat">
-          <div class="stat-val">700</div>
-          <div class="stat-label">lokali w flagowym projekcie referencyjnym</div>
+          <div class="stat-val">7<small>lat</small></div>
+          <div class="stat-label">doświadczenia inżynierskiego kadry na dużych obiektach</div>
         </div>
         <div class="hero-stat">
-          <div class="stat-val">14</div>
-          <div class="stat-label">dni na wymianę 200 opraw LED</div>
+          <div class="stat-val">14<small>dni</small></div>
+          <div class="stat-label">na wymianę 200 opraw LED w hali wysokiego składowania</div>
         </div>
         <div class="hero-stat">
-          <div class="stat-val">5–10%</div>
-          <div class="stat-label">wartości kontraktu odblokowanej w retencjach</div>
+          <div class="stat-val">0<small>dni</small></div>
+          <div class="stat-label">czekania na dokumentację — DPW w dniu zakończenia prac</div>
         </div>
         <div class="hero-stat">
-          <div class="stat-val">36–60</div>
-          <div class="stat-label">miesięcy gwarancji na wszystkie prace</div>
+          <div class="stat-val">36–60<small>mies.</small></div>
+          <div class="stat-label">gwarancji na wszystkie prace</div>
         </div>
       </div>
     </div>
@@ -909,10 +961,10 @@
         <div class="portrait">
           <div class="portrait-meta"><span>EK / PRO</span><span>FOUNDER</span></div>
           <div class="portrait-monogram">K<span class="dot">.</span>D<span class="dot">.</span></div>
-          <div class="portrait-footnote">FOTOGRAFIA W DRODZE</div>
-          <!-- Gdy będzie zdjęcie: <img class="portrait-img" src="../images/photos/karol_drabik.jpg" alt="Karol Drabik"> -->
+          <!-- Zdjęcie: wgraj plik do ../images/photos/karol_drabik.jpg. Gdy pliku brak — zostaje monogram. -->
+          <img class="portrait-img" src="../images/photos/karol_drabik.jpg" alt="inż. Karol Drabik — główny inżynier i założyciel EL'KADRA" loading="lazy" onerror="this.remove();">
         </div>
-        <div class="portrait-caption"><span>/ KAROL DRABIK</span><span>FORMAT 4:5</span></div>
+        <div class="portrait-caption"><span>/ KAROL DRABIK</span><span>GŁÓWNY INŻYNIER</span></div>
       </div>
       <div class="bio">
         <p class="bio-lead">Lata na budowach nauczyły mnie jednego: <strong>dobry projekt rozpoznaje się po tym, czego na nim nie widać.</strong></p>
