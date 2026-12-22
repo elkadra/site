@@ -344,6 +344,7 @@
   /* REFERENCES (logos + testimonials) */
   .refs { padding: clamp(70px, 10vh, 110px) 0; background: var(--platinum); }
   .logos-block { margin-bottom: 56px; }
+  .logos-block:last-of-type { margin-bottom: 0; }
   .logos-label { font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--pro); margin-bottom: 24px; display: flex; align-items: center; gap: 10px; }
   .logos-label::before { content: ''; width: 24px; height: 2px; background: var(--pro); display: block; }
   .logos-row { display: flex; align-items: center; gap: 44px; flex-wrap: wrap; }
@@ -424,6 +425,14 @@
   .btn-submit { width: 100%; background: var(--orange); color: var(--navy); border: none; padding: 17px; font-family: var(--font-mono); font-weight: 700; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; transition: background 0.2s; }
   .btn-submit:hover { background: #e08e00; }
   .form-note { font-size: 11px; color: rgba(255,255,255,0.5); margin-top: 14px; letter-spacing: 0.04em; }
+  .form-off { border: 1px solid var(--orange); border-left-width: 4px; background: rgba(252,163,17,0.08); padding: 18px 20px; margin-bottom: 30px; }
+  .form-off-title { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--orange); margin-bottom: 8px; }
+  .form-off p { font-size: 13px; color: rgba(255,255,255,0.85); line-height: 1.65; }
+  .form-off a { color: var(--white); border-bottom: 1px solid var(--orange); }
+  .form-off a:hover { color: var(--orange); }
+  .form-fields.is-off { opacity: 0.4; }
+  .form-fields.is-off input, .form-fields.is-off .btn-submit { cursor: not-allowed; }
+  .form-fields.is-off .btn-submit:hover { background: var(--orange); }
   .kontakt-field { border-top: 1px solid rgba(255,255,255,0.2); padding-top: 20px; margin-bottom: 28px; }
   .kontakt-label { font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 10px; }
   .kontakt-label::before { content: '/ '; color: var(--orange); }
@@ -860,6 +869,7 @@
       </div>
     </div>
 
+    <!-- KARTY REFERENCJI UKRYTE do czasu prawdziwych opinii. Aby przywrócić: usuń ten komentarz (linię wyżej i linię z zamknięciem niżej).
     <div class="testimonials-track sr-stagger">
       <div class="tcard">
         <div class="tcard-ph">
@@ -886,6 +896,7 @@
         <div class="tcard-author"><div class="nm">Imię Nazwisko</div><div class="rl">Stanowisko · Firma GW</div></div>
       </div>
     </div>
+    KONIEC UKRYTYCH KART -->
   </div>
 </section>
 
@@ -991,15 +1002,19 @@
     </div>
     <div class="kontakt-grid sr">
       <div>
-        <div class="form-fields">
-          <div class="ff"><label>Rodzaj projektu *</label><input type="text" placeholder="hala przemysłowa, obiekt użyteczności publicznej, wieżowiec..."></div>
-          <div class="ff"><label>Harmonogram</label><input type="text" placeholder="np. start Q3 2026, budowa 14 miesięcy"></div>
-          <div class="ff"><label>Imię i nazwisko *</label><input type="text" placeholder=""></div>
-          <div class="ff"><label>Służbowy e-mail *</label><input type="email" placeholder=""></div>
-          <div class="ff"><label>Telefon</label><input type="tel" placeholder=""></div>
+        <div class="form-off" role="status">
+          <div class="form-off-title">Formularz tymczasowo nieczynny</div>
+          <p>Brief prześlij mailem na <a href="mailto:karol@elkadra.com?subject=Brief%20projektu%20%E2%80%94%20EL%27KADRA%20PRO">karol@elkadra.com</a> albo zadzwoń: <a href="tel:784972873">784 972 873</a>. Odpowiadamy w ciągu jednego dnia roboczego.</p>
+        </div>
+        <div class="form-fields is-off" aria-disabled="true">
+          <div class="ff"><label>Rodzaj projektu *</label><input disabled type="text" placeholder="hala przemysłowa, obiekt użyteczności publicznej, wieżowiec..."></div>
+          <div class="ff"><label>Harmonogram</label><input disabled type="text" placeholder="np. start Q3 2026, budowa 14 miesięcy"></div>
+          <div class="ff"><label>Imię i nazwisko *</label><input disabled type="text" placeholder=""></div>
+          <div class="ff"><label>Służbowy e-mail *</label><input disabled type="email" placeholder=""></div>
+          <div class="ff"><label>Telefon</label><input disabled type="tel" placeholder=""></div>
           <div class="form-submit">
-            <button type="button" class="btn-submit">Wyślij brief →</button>
-            <p class="form-note">Bez zobowiązań. Odpowiadamy w ciągu jednego dnia roboczego.</p>
+            <button type="button" class="btn-submit" disabled>Formularz nieczynny</button>
+            <p class="form-note">Do czasu uruchomienia formularza prosimy o kontakt mailowy lub telefoniczny.</p>
           </div>
         </div>
       </div>
